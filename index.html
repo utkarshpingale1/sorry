@@ -16,13 +16,21 @@
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; }
+  html { background: #ffe4ec; }
   body {
     font-family: 'Quicksand', sans-serif;
-    background: linear-gradient(160deg, #fff0f5 0%, var(--pink-1) 40%, var(--pink-2) 100%);
+    background: transparent;
     color: var(--deep);
     overflow-x: hidden;
     min-height: 100vh;
   }
+
+  /* fixed gradient so it never cuts off when scrolling */
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -1;
+    background: linear-gradient(160deg, #fff0f5 0%, var(--pink-1) 40%, var(--pink-2) 100%);
+  }
+  .nowrap { white-space: nowrap; }
 
   /* floating hearts background */
   .hearts-bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
@@ -179,7 +187,12 @@
     color: var(--rose);
     border: 2px solid var(--pink-3);
   }
-  .no.runaway { position: fixed; z-index: 5; transition: left 0.25s ease, top 0.25s ease; }
+  .no.runaway {
+    position: fixed; z-index: 50; margin: 0;
+    transition: left 0.3s ease, top 0.3s ease;
+    box-shadow: 0 6px 16px rgba(231, 84, 128, 0.25);
+    white-space: nowrap;
+  }
 
   /* forgiven screen */
   .forgiven h2 {
@@ -269,7 +282,7 @@
     <div class="bear">🧸</div>
     <h1>Dear Aduuu,</h1>
     <div class="letter" id="letter"></div>
-    <div class="big-sorry" id="bigSorry">I am really sorrryyyy 🥺💗</div>
+    <div class="big-sorry" id="bigSorry">I am really <span class="nowrap">sorrryyyy 🥺💗</span></div>
     <div class="question" id="question">Will you forgive me? 👉👈</div>
     <div class="btns" id="btns">
       <button class="yes" id="yesBtn">Yes 💖</button>
@@ -359,20 +372,40 @@ But I promise this won't happen again. 🤍`;
   let noCount = 0;
   let yesScale = 1;
 
+  // keeps a spot in the button row so Yes doesn't jump when No leaves
+  const placeholder = document.createElement('span');
+
   function moveNo() {
     if (!noBtn.classList.contains('runaway')) {
       const r = noBtn.getBoundingClientRect();
+      // move to <body> so "fixed" is relative to the screen, not the card
+      document.body.appendChild(noBtn);
       noBtn.style.left = r.left + 'px';
       noBtn.style.top = r.top + 'px';
       noBtn.classList.add('runaway');
+      noBtn.offsetWidth; // let the start position apply before moving
     }
-    const pad = 16;
-    const maxX = window.innerWidth - noBtn.offsetWidth - pad;
-    const maxY = window.innerHeight - noBtn.offsetHeight - pad;
-    noBtn.style.left = Math.max(pad, Math.random() * maxX) + 'px';
-    noBtn.style.top = Math.max(pad, Math.random() * maxY) + 'px';
     noCount++;
     noBtn.textContent = noTexts[noCount % noTexts.length];
+
+    const pad = 16;
+    const w = noBtn.offsetWidth, h = noBtn.offsetHeight;
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const maxX = Math.max(pad, vw - w - pad);
+    const maxY = Math.max(pad, vh - h - pad);
+    const cur = noBtn.getBoundingClientRect();
+    const yesR = yesBtn.getBoundingClientRect();
+    let x, y, tries = 0;
+    do {
+      x = pad + Math.random() * (maxX - pad);
+      y = pad + Math.random() * (maxY - pad);
+      tries++;
+      const farFromOld = Math.hypot(x - cur.left, y - cur.top) > Math.min(vw, vh) * 0.3;
+      const overYes = x < yesR.right + 10 && x + w > yesR.left - 10 && y < yesR.bottom + 10 && y + h > yesR.top - 10;
+      if (farFromOld && !overYes) break;
+    } while (tries < 30);
+    noBtn.style.left = x + 'px';
+    noBtn.style.top = y + 'px';
     yesScale = Math.min(yesScale + 0.12, window.innerWidth < 600 ? 1.5 : 1.9);
     yesBtn.style.transform = `scale(${yesScale})`;
   }
@@ -385,6 +418,7 @@ But I promise this won't happen again. 🤍`;
     const r = yesBtn.getBoundingClientRect();
     burst(r.left + r.width / 2, r.top + r.height / 2, 40);
     noBtn.classList.add('hidden');
+    placeholder.remove();
     setTimeout(() => {
       document.getElementById('letterScreen').classList.add('hidden');
       document.getElementById('forgiven').classList.remove('hidden');
