@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Aduuu 💗</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink-1: #ffe4ec;
+    --pink-2: #ffc2d6;
+    --pink-3: #ff8fb1;
+    --rose: #e75480;
+    --deep: #8a2f52;
+    --card: rgba(255, 255, 255, 0.78);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(160deg, #fff0f5 0%, var(--pink-1) 40%, var(--pink-2) 100%);
+    color: var(--deep);
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* floating hearts background */
+  .hearts-bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .float-heart {
+    position: absolute; bottom: -40px;
+    animation: rise linear forwards;
+    opacity: 0.7;
+    user-select: none;
+  }
+  @keyframes rise {
+    0%   { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.8; }
+    100% { transform: translateY(-110vh) translateX(var(--drift)) rotate(var(--spin)); opacity: 0; }
+  }
+
+  /* screens */
+  .screen {
+    position: relative; z-index: 1;
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 24px 16px;
+    text-align: center;
+  }
+  .hidden { display: none !important; }
+
+  /* intro envelope */
+  .envelope {
+    width: 220px; height: 150px;
+    position: relative;
+    cursor: pointer;
+    animation: bob 2.4s ease-in-out infinite;
+    filter: drop-shadow(0 12px 24px rgba(231, 84, 128, 0.3));
+  }
+  .envelope .body {
+    position: absolute; inset: 0;
+    background: #fff;
+    border-radius: 10px;
+    border: 3px solid var(--pink-3);
+  }
+  .envelope .flap {
+    position: absolute; top: 0; left: 0; width: 0; height: 0;
+    border-left: 110px solid transparent;
+    border-right: 110px solid transparent;
+    border-top: 85px solid var(--pink-3);
+    border-radius: 6px;
+    transform-origin: top;
+    transition: transform 0.6s ease;
+  }
+  .envelope .seal {
+    position: absolute; top: 58px; left: 50%;
+    transform: translateX(-50%);
+    font-size: 38px;
+    animation: pulse 1.2s ease-in-out infinite;
+  }
+  .envelope.open .flap { transform: rotateX(180deg); }
+  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  @keyframes pulse { 0%,100% { transform: translateX(-50%) scale(1); } 50% { transform: translateX(-50%) scale(1.15); } }
+
+  .hint {
+    margin-top: 28px;
+    font-size: 1.05rem;
+    color: var(--rose);
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+  .intro-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2.4rem, 8vw, 3.6rem);
+    color: var(--rose);
+    margin-bottom: 30px;
+  }
+
+  /* letter card */
+  .card {
+    background: var(--card);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 28px;
+    padding: 36px 28px 32px;
+    max-width: 520px; width: 100%;
+    box-shadow: 0 20px 50px rgba(231, 84, 128, 0.22);
+    border: 2px solid rgba(255, 143, 177, 0.45);
+    animation: pop 0.7s cubic-bezier(.2,1.4,.4,1);
+  }
+  @keyframes pop { from { transform: scale(0.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+  .bear { font-size: 64px; display: inline-block; animation: wiggle 2s ease-in-out infinite; }
+  @keyframes wiggle { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+
+  .card h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2.2rem, 7vw, 3rem);
+    color: var(--rose);
+    margin: 8px 0 18px;
+  }
+  .letter {
+    font-size: 1.08rem;
+    line-height: 1.85;
+    color: #6b2a45;
+    text-align: left;
+    min-height: 220px;
+    white-space: pre-wrap;
+  }
+  .cursor {
+    display: inline-block; width: 2px; height: 1.1em;
+    background: var(--rose); vertical-align: -3px;
+    animation: blink 0.8s steps(1) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .big-sorry {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2rem, 7vw, 2.8rem);
+    color: var(--rose);
+    margin-top: 14px;
+    opacity: 0; transform: scale(0.8);
+    transition: all 0.6s ease;
+  }
+  .big-sorry.show { opacity: 1; transform: scale(1); }
+
+  .question {
+    margin-top: 26px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    opacity: 0; transition: opacity 0.6s ease;
+  }
+  .question.show { opacity: 1; }
+
+  .btns {
+    margin-top: 18px;
+    display: flex; gap: 16px; justify-content: center; align-items: center;
+    min-height: 60px;
+    opacity: 0; transition: opacity 0.6s ease;
+  }
+  .btns.show { opacity: 1; }
+  button {
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    border: none; cursor: pointer;
+    border-radius: 999px;
+    padding: 12px 28px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .yes {
+    background: linear-gradient(135deg, var(--pink-3), var(--rose));
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(231, 84, 128, 0.4);
+  }
+  .yes:hover { transform: scale(1.08); }
+  .no {
+    background: #fff;
+    color: var(--rose);
+    border: 2px solid var(--pink-3);
+  }
+  .no.runaway { position: fixed; z-index: 5; transition: left 0.25s ease, top 0.25s ease; }
+
+  /* forgiven screen */
+  .forgiven h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2.6rem, 9vw, 4rem);
+    color: var(--rose);
+    margin: 10px 0 14px;
+  }
+  .forgiven p { font-size: 1.15rem; line-height: 1.7; max-width: 440px; margin: 0 auto; }
+  .hug { font-size: 80px; animation: bob 1.8s ease-in-out infinite; display: inline-block; }
+  .promise {
+    margin-top: 26px;
+    display: inline-block;
+    background: #fff;
+    border: 2px dashed var(--pink-3);
+    border-radius: 18px;
+    padding: 14px 22px;
+    font-weight: 600;
+    color: var(--rose);
+  }
+
+  /* burst hearts */
+  .burst {
+    position: fixed; pointer-events: none; z-index: 10;
+    font-size: 24px;
+    animation: burst 1.4s ease-out forwards;
+  }
+  @keyframes burst {
+    0% { transform: translate(0,0) scale(0.4); opacity: 1; }
+    100% { transform: translate(var(--x), var(--y)) scale(1.3); opacity: 0; }
+  }
+
+  .footer {
+    position: fixed; bottom: 12px; left: 0; right: 0;
+    text-align: center; font-size: 0.85rem;
+    color: var(--rose); opacity: 0.7; z-index: 1;
+  }
+</style>
+</head>
+<body>
+
+<div class="hearts-bg" id="heartsBg"></div>
+
+<!-- Screen 1: envelope -->
+<section class="screen" id="intro">
+  <div class="intro-title">A little letter for you, Aduuu</div>
+  <div class="envelope" id="envelope" role="button" aria-label="Open the letter">
+    <div class="body"></div>
+    <div class="flap"></div>
+    <div class="seal">💌</div>
+  </div>
+  <div class="hint">tap the envelope 🥺</div>
+</section>
+
+<!-- Screen 2: letter -->
+<section class="screen hidden" id="letterScreen">
+  <div class="card">
+    <div class="bear">🧸</div>
+    <h1>Dear Aduuu,</h1>
+    <div class="letter" id="letter"></div>
+    <div class="big-sorry" id="bigSorry">I am really sorrryyyy 🥺💗</div>
+    <div class="question" id="question">Will you forgive me? 👉👈</div>
+    <div class="btns" id="btns">
+      <button class="yes" id="yesBtn">Yes 💖</button>
+      <button class="no" id="noBtn">No 😢</button>
+    </div>
+  </div>
+</section>
+
+<!-- Screen 3: forgiven -->
+<section class="screen hidden forgiven" id="forgiven">
+  <div class="hug">🫂</div>
+  <h2>Thank you, Aduuu!</h2>
+  <p>You are the one thing I want in this life, and I'll keep showing you that, every single day. 💗</p>
+  <div class="promise">🤙 Pinky promise: it won't happen again</div>
+</section>
+
+<div class="footer">made with all my heart, only for you 💕</div>
+
+<script>
+  // ---------- floating background hearts ----------
+  const heartChars = ['💗','💖','💕','💓','🩷','✨','🌸'];
+  const bg = document.getElementById('heartsBg');
+  function spawnHeart() {
+    const h = document.createElement('span');
+    h.className = 'float-heart';
+    h.textContent = heartChars[Math.floor(Math.random() * heartChars.length)];
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.fontSize = (14 + Math.random() * 22) + 'px';
+    h.style.setProperty('--drift', (Math.random() * 120 - 60) + 'px');
+    h.style.setProperty('--spin', (Math.random() * 90 - 45) + 'deg');
+    const dur = 7 + Math.random() * 6;
+    h.style.animationDuration = dur + 's';
+    bg.appendChild(h);
+    setTimeout(() => h.remove(), dur * 1000);
+  }
+  setInterval(spawnHeart, 450);
+  for (let i = 0; i < 8; i++) setTimeout(spawnHeart, i * 150);
+
+  // ---------- heart burst ----------
+  function burst(x, y, count = 24) {
+    for (let i = 0; i < count; i++) {
+      const b = document.createElement('span');
+      b.className = 'burst';
+      b.textContent = heartChars[Math.floor(Math.random() * 5)];
+      b.style.left = x + 'px';
+      b.style.top = y + 'px';
+      const angle = Math.random() * Math.PI * 2;
+      const dist = 80 + Math.random() * 180;
+      b.style.setProperty('--x', Math.cos(angle) * dist + 'px');
+      b.style.setProperty('--y', Math.sin(angle) * dist + 'px');
+      document.body.appendChild(b);
+      setTimeout(() => b.remove(), 1400);
+    }
+  }
+
+  // ---------- envelope -> letter ----------
+  const envelope = document.getElementById('envelope');
+  envelope.addEventListener('click', (e) => {
+    envelope.classList.add('open');
+    const r = envelope.getBoundingClientRect();
+    burst(r.left + r.width / 2, r.top + r.height / 2, 18);
+    setTimeout(() => {
+      document.getElementById('intro').classList.add('hidden');
+      document.getElementById('letterScreen').classList.remove('hidden');
+      typeLetter();
+    }, 700);
+  });
+
+  // ---------- typewriter letter ----------
+  const message =
+`I always respect you. In my life, I only want one thing, and that's you. 💗
+
+It's not that I don't think about you... I always think about you. I just can't express my feelings properly, and when I try, I can't control it, and because of that, my actions hurt you.
+
+But I promise this won't happen again. 🤍`;
+
+  function typeLetter() {
+    const el = document.getElementById('letter');
+    const cursor = document.createElement('span');
+    cursor.className = 'cursor';
+    let i = 0;
+    el.textContent = '';
+    el.appendChild(cursor);
+    const tick = () => {
+      if (i < message.length) {
+        cursor.insertAdjacentText('beforebegin', message[i]);
+        const ch = message[i];
+        i++;
+        const delay = ch === '\n' ? 280 : (ch === '.' || ch === ',') ? 160 : 32;
+        setTimeout(tick, delay);
+      } else {
+        cursor.remove();
+        setTimeout(() => document.getElementById('bigSorry').classList.add('show'), 300);
+        setTimeout(() => document.getElementById('question').classList.add('show'), 1100);
+        setTimeout(() => document.getElementById('btns').classList.add('show'), 1500);
+      }
+    };
+    tick();
+  }
+
+  // ---------- runaway "No" button ----------
+  const noBtn = document.getElementById('noBtn');
+  const yesBtn = document.getElementById('yesBtn');
+  const noTexts = ['No 😢', 'Are you sure? 🥺', 'Pleaseee 🥹', 'Think again 💭', 'Pretty please 🌸', 'I said sorry 😭', 'Just one chance? 👉👈'];
+  let noCount = 0;
+  let yesScale = 1;
+
+  function moveNo() {
+    if (!noBtn.classList.contains('runaway')) {
+      const r = noBtn.getBoundingClientRect();
+      noBtn.style.left = r.left + 'px';
+      noBtn.style.top = r.top + 'px';
+      noBtn.classList.add('runaway');
+    }
+    const pad = 16;
+    const maxX = window.innerWidth - noBtn.offsetWidth - pad;
+    const maxY = window.innerHeight - noBtn.offsetHeight - pad;
+    noBtn.style.left = Math.max(pad, Math.random() * maxX) + 'px';
+    noBtn.style.top = Math.max(pad, Math.random() * maxY) + 'px';
+    noCount++;
+    noBtn.textContent = noTexts[noCount % noTexts.length];
+    yesScale = Math.min(yesScale + 0.12, 1.9);
+    yesBtn.style.transform = `scale(${yesScale})`;
+  }
+  noBtn.addEventListener('mouseenter', moveNo);
+  noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); moveNo(); }, { passive: false });
+  noBtn.addEventListener('click', (e) => { e.preventDefault(); moveNo(); });
+
+  // ---------- Yes ----------
+  yesBtn.addEventListener('click', () => {
+    const r = yesBtn.getBoundingClientRect();
+    burst(r.left + r.width / 2, r.top + r.height / 2, 40);
+    noBtn.classList.add('hidden');
+    setTimeout(() => {
+      document.getElementById('letterScreen').classList.add('hidden');
+      document.getElementById('forgiven').classList.remove('hidden');
+      let n = 0;
+      const shower = setInterval(() => {
+        burst(Math.random() * window.innerWidth, Math.random() * window.innerHeight * 0.7, 14);
+        if (++n > 6) clearInterval(shower);
+      }, 350);
+    }, 900);
+  });
+</script>
+</body>
+</html>
