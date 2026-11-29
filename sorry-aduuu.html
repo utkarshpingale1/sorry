@@ -212,10 +212,40 @@
     100% { transform: translate(var(--x), var(--y)) scale(1.3); opacity: 0; }
   }
 
-  .footer {
-    position: fixed; bottom: 12px; left: 0; right: 0;
-    text-align: center; font-size: 0.85rem;
-    color: var(--rose); opacity: 0.7; z-index: 1;
+  /* ---------- phone responsive ---------- */
+  .screen { min-height: 100dvh; }
+  button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+  @media (max-width: 600px) {
+    .screen { padding: 20px 14px; }
+    .intro-title { font-size: 2.3rem; margin-bottom: 26px; line-height: 1.2; }
+    .envelope { width: 180px; height: 124px; }
+    .envelope .flap {
+      border-left-width: 90px; border-right-width: 90px; border-top-width: 70px;
+    }
+    .envelope .seal { top: 46px; font-size: 32px; }
+    .hint { font-size: 1rem; }
+
+    .card { padding: 26px 18px 24px; border-radius: 22px; }
+    .bear { font-size: 50px; }
+    .card h1 { font-size: 2.2rem; margin: 4px 0 12px; }
+    .letter { font-size: 1rem; line-height: 1.7; min-height: 0; }
+    .big-sorry { font-size: 2rem; margin-top: 10px; }
+    .question { font-size: 1.08rem; margin-top: 20px; }
+    .btns { gap: 12px; flex-wrap: wrap; }
+    button { font-size: 1rem; padding: 12px 24px; }
+
+    .hug { font-size: 64px; }
+    .forgiven h2 { font-size: 2.6rem; }
+    .forgiven p { font-size: 1.05rem; padding: 0 6px; }
+    .promise { font-size: 0.95rem; padding: 12px 16px; margin-top: 20px; }
+  }
+
+  @media (max-width: 360px) {
+    .intro-title { font-size: 2rem; }
+    .card h1 { font-size: 1.9rem; }
+    .letter { font-size: 0.95rem; }
+    .big-sorry { font-size: 1.7rem; }
   }
 </style>
 </head>
@@ -231,7 +261,6 @@
     <div class="flap"></div>
     <div class="seal">💌</div>
   </div>
-  <div class="hint">tap the envelope 🥺</div>
 </section>
 
 <!-- Screen 2: letter -->
@@ -257,7 +286,6 @@
   <div class="promise">🤙 Pinky promise: it won't happen again</div>
 </section>
 
-<div class="footer">made with all my heart, only for you 💕</div>
 
 <script>
   // ---------- floating background hearts ----------
@@ -318,27 +346,10 @@ It's not that I don't think about you... I always think about you. I just can't 
 But I promise this won't happen again. 🤍`;
 
   function typeLetter() {
-    const el = document.getElementById('letter');
-    const cursor = document.createElement('span');
-    cursor.className = 'cursor';
-    let i = 0;
-    el.textContent = '';
-    el.appendChild(cursor);
-    const tick = () => {
-      if (i < message.length) {
-        cursor.insertAdjacentText('beforebegin', message[i]);
-        const ch = message[i];
-        i++;
-        const delay = ch === '\n' ? 280 : (ch === '.' || ch === ',') ? 160 : 32;
-        setTimeout(tick, delay);
-      } else {
-        cursor.remove();
-        setTimeout(() => document.getElementById('bigSorry').classList.add('show'), 300);
-        setTimeout(() => document.getElementById('question').classList.add('show'), 1100);
-        setTimeout(() => document.getElementById('btns').classList.add('show'), 1500);
-      }
-    };
-    tick();
+    document.getElementById('letter').textContent = message;
+    document.getElementById('bigSorry').classList.add('show');
+    document.getElementById('question').classList.add('show');
+    document.getElementById('btns').classList.add('show');
   }
 
   // ---------- runaway "No" button ----------
@@ -362,7 +373,7 @@ But I promise this won't happen again. 🤍`;
     noBtn.style.top = Math.max(pad, Math.random() * maxY) + 'px';
     noCount++;
     noBtn.textContent = noTexts[noCount % noTexts.length];
-    yesScale = Math.min(yesScale + 0.12, 1.9);
+    yesScale = Math.min(yesScale + 0.12, window.innerWidth < 600 ? 1.5 : 1.9);
     yesBtn.style.transform = `scale(${yesScale})`;
   }
   noBtn.addEventListener('mouseenter', moveNo);
